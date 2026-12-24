@@ -11,6 +11,8 @@ public class SantaMovement : MonoBehaviour
     public float groundCheckRadius = 0.18f;
     public LayerMask groundLayer;
 
+    private float horizontalInput;
+
     private Rigidbody2D rb;
 
     private bool isGrounded;
@@ -23,7 +25,7 @@ public class SantaMovement : MonoBehaviour
 
     void Update()
     {
-        float horizontal = Input.GetAxisRaw("Horizontal");
+        horizontalInput = Input.GetAxisRaw("Horizontal");
 
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
 
@@ -31,5 +33,10 @@ public class SantaMovement : MonoBehaviour
         {
             rb.velocity = new Vector2(rb.velocity.x, jumpForce);
         }
+    }
+
+    void FixedUpdate()
+    {
+        rb.velocity = new Vector2(horizontalInput * moveSpeed, rb.velocity.y);
     }
 }
