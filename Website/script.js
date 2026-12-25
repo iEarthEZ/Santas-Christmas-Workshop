@@ -1,22 +1,29 @@
 const treeDropZone = document.getElementById("treeDropZone");
 const treeDecorations = document.getElementById("treeDecorations");
-
 const decorationCount = document.getElementById("decorationCount");
-
 const saveBtn = document.getElementById("saveBtn");
 const resetBtn = document.getElementById("resetBtn");
 const toast = document.getElementById("toast");
 
-const colors = {
-    red: "#bd484b",
-    blue: "#638da8",
-    gold: "#d9ad52",
-    green: "#438467"
+const types = ["red", "blue", "gold", "green"];
+
+const ornamentImages = {
+    red: "assets/images/ornament-red.png",
+    blue: "assets/images/ornament-blue.png",
+    gold: "assets/images/ornament-gold.png",
+    green: "assets/images/ornament-green.png"
 };
 
-let selectedOrnament = null;
-let decorations = [];
+const storageKey = "evergreenWorkshopState";
 
+let ownedCounts = {
+    red: 0,
+    blue: 0,
+    gold: 0,
+    green: 0
+};
+
+let decorations = [];
 
 function showToast(message) {
     toast.textContent = message;
@@ -27,19 +34,87 @@ function showToast(message) {
     }, 2000);
 }
 
-document.querySelectorAll(".ornament-card").forEach(card => {
+function loadSavedData() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
 
-    card.addEventListener("dragstart", event => {
+        if (!saved) return;
 
-        selectedOrnament = card.dataset.type;
+        types.forEach(type => {
+            const count = Number(saved.ownedCounts?.[type]);
+            ownedCounts[type] = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+        });
 
-        event.dataTransfer.setData(
-            "text/plain",
-            selectedOrnament
-        );
+        if (Array.isArray(saved.decorations)) {
+            decorations = saved.decorations.filter(item =>
+                types.includes(item.type) &&
+                Number.isFinite(Number(item.x)) &&
+                Number.isFinite(Number(item.y)) &&
+                Number(item.x) >= 0 &&
+                Number(item.x) <= 100 &&
+                Number(item.y) >= 0 &&
+                Number(item.y) <= 100
+            );
+        }
+    } catch (error) {
+        console.error("Could not load saved tree:", error);
+    }
+}
 
+function receiveUnityInventory() {
+    const params = new URLSearchParams(window.location.search);
+    const hasInventory = types.some(type => params.has(type));
+
+    if (!hasInventory) return;
+
+    types.forEach(type => {
+        const value = Number.parseInt(params.get(type) || "0", 10);
+        ownedCounts[type] = Number.isFinite(value) ? Math.max(0, Math.min(value, 999)) : 0;
     });
 
+    saveData();
+
+    window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+
+    showToast("Your Unity collection has arrived!");
+}
+
+function getAvailableCount(type) {
+    const placed = decorations.filter(item => item.type === type).length;
+    return Math.max(0, ownedCounts[type] - placed);
+}
+
+function renderInventory() {
+    document.querySelectorAll(".ornament-card").forEach(card => {
+        const type = card.dataset.type;
+        const available = getAvailableCount(type);
+
+        card.draggable = available > 0;
+        card.classList.toggle("locked", available === 0);
+
+        let stock = card.querySelector(".stock-count");
+
+        if (!stock) {
+            stock = document.createElement("small");
+            stock.className = "stock-count";
+            card.appendChild(stock);
+        }
+
+        stock.textContent = available + " available";
+    });
+}
+
+document.querySelectorAll(".ornament-card").forEach(card => {
+    card.addEventListener("dragstart", event => {
+        const type = card.dataset.type;
+
+        if (getAvailableCount(type) <= 0) {
+            event.preventDefault();
+            return;
+        }
+
+        event.dataTransfer.setData("text/plain", type);
+    });
 });
 
 treeDropZone.addEventListener("dragover", event => {
@@ -47,110 +122,83 @@ treeDropZone.addEventListener("dragover", event => {
 });
 
 treeDropZone.addEventListener("drop", event => {
-
     event.preventDefault();
 
     const type = event.dataTransfer.getData("text/plain");
 
-    if (!colors[type]) return;
+    if (!types.includes(type)) return;
 
-    const rect = treeDropZone.getBoundingClientRect();
-
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
-
-    if (x < 8 || x > 92 || y < 8 || y > 88) {
+    if (getAvailableCount(type) <= 0) {
+        showToast("You don't have this ornament!");
         return;
     }
 
+    const rect = treeDropZone.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+    if (x < 8 || x > 92 || y < 8 || y > 88) return;
+
     decorations.push({
-        type: type,
-        x: x,
-        y: y
+        type,
+        x,
+        y
     });
 
-    renderDecorations();
-
+    renderAll();
+    saveData();
 });
 
 function renderDecorations() {
-
     treeDecorations.innerHTML = "";
 
     decorations.forEach((decoration, index) => {
-
-        const ornament = document.createElement("div");
+        const ornament = document.createElement("img");
 
         ornament.className = "placed-ornament";
-
+        ornament.src = ornamentImages[decoration.type];
+        ornament.alt = decoration.type + " ornament";
+        ornament.draggable = false;
         ornament.style.left = decoration.x + "%";
         ornament.style.top = decoration.y + "%";
-
-        ornament.style.setProperty(
-            "--color",
-            colors[decoration.type]
-        );
-
         ornament.title = "Double-click to remove";
 
         ornament.addEventListener("dblclick", () => {
-
             decorations.splice(index, 1);
-
-            renderDecorations();
-
+            renderAll();
+            saveData();
         });
 
         treeDecorations.appendChild(ornament);
-
     });
 
     decorationCount.textContent = decorations.length;
+}
 
+function renderAll() {
+    renderDecorations();
+    renderInventory();
+}
+
+function saveData() {
+    localStorage.setItem(storageKey, JSON.stringify({
+        ownedCounts,
+        decorations
+    }));
 }
 
 saveBtn.addEventListener("click", () => {
-
-    localStorage.setItem(
-        "christmasTree",
-        JSON.stringify(decorations)
-    );
-
-    showToast("Your Christmas tree has been saved! ✨");
-
+    saveData();
+    showToast("Your tree has been saved!");
 });
 
 resetBtn.addEventListener("click", () => {
-
     decorations = [];
-
-    renderDecorations();
-
-    localStorage.removeItem("christmasTree");
-
-    showToast("Your tree has been cleared.");
-
+    renderAll();
+    saveData();
+    showToast("Tree cleared! Your ornaments are safe.");
 });
 
-function loadTree() {
-
-    const savedTree = localStorage.getItem("christmasTree");
-
-    if (savedTree) {
-
-        try {
-            decorations = JSON.parse(savedTree);
-
-            if (!Array.isArray(decorations)) {
-                decorations = [];
-            }
-        }
-        catch {
-            decorations = [];
-        }
-
-    }
-    renderDecorations();
-}
-
-loadTree();
+loadSavedData();
+receiveUnityInventory();
+renderAll();

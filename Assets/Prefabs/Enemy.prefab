@@ -146,11 +146,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 3
   ornaments:
-  - {fileID: 324492999953027428, guid: deaee874d6402e84faec7f2a3350e8da, type: 3}
-  - {fileID: 994206608801269949, guid: 0fd03c1955f8e81439a60041f4a71f3d, type: 3}
-  - {fileID: 1558573033470781483, guid: 6e2315dbac6fb2d42b38b0242577c72f, type: 3}
-  - {fileID: 2571692816932863891, guid: 06e8ee4e19013214bbeb75b79e0be540, type: 3}
-  dropChance: 0.15
+  - {fileID: 155534274564025286, guid: deaee874d6402e84faec7f2a3350e8da, type: 3}
+  - {fileID: 345826423245692714, guid: 0fd03c1955f8e81439a60041f4a71f3d, type: 3}
+  - {fileID: 3644970797970940624, guid: 6e2315dbac6fb2d42b38b0242577c72f, type: 3}
+  - {fileID: 7479643077792672093, guid: 06e8ee4e19013214bbeb75b79e0be540, type: 3}
+  dropChance: 100
 --- !u!114 &-2121867212857822641
 MonoBehaviour:
   m_ObjectHideFlags: 0

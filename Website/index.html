@@ -1,143 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        <title>Christmas Workshop</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-
-    <body>
-        <div class="app">
-            <header class="topbar">
-                <div class="brand">
-                    <div class="brand-icon">*</div>
-
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa's Christmas Workshop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">✳</div>
+                <div>
+                    <h2>SANTA'S CHRISTMAS WORKSHOP</h2>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="resetBtn" class="secondary-button">Reset</button>
+                <button id="saveBtn" class="primary-button">Save Tree</button>
+            </div>
+        </header>
+        <main class="workspace">
+            <aside class="inventory panel">
+                <div class="section-heading">
+                    <span class="eyebrow">YOUR COLLECTION</span>
+                    <h1>Ornaments</h1>
+                    <p>Drag your favourite decorations onto the tree.</p>
+                </div>
+                <div class="inventory-grid">
+                    <div class="ornament-card" draggable="true" data-type="red">
+                        <img src="assets/images/ornament-red.png" class="inventory-ornament" alt="Red ornament">
+                        <span>Ruby</span>
+                    </div>
+                    <div class="ornament-card" draggable="true" data-type="blue">
+                        <img src="assets/images/ornament-blue.png" class="inventory-ornament" alt="Blue ornament">
+                        <span>Frost</span>
+                    </div>
+                    <div class="ornament-card" draggable="true" data-type="gold">
+                        <img src="assets/images/ornament-gold.png" class="inventory-ornament" alt="Gold ornament">
+                        <span>Golden</span>
+                    </div>
+                    <div class="ornament-card" draggable="true" data-type="green">
+                        <img src="assets/images/ornament-green.png" class="inventory-ornament" alt="Green ornament">
+                        <span>Evergreen</span>
+                    </div>
+                </div>
+            </aside>
+            <section class="preview panel">
+                <div class="preview-heading">
                     <div>
-                        <h2>Evergreen</h2>
-                        <span>CHRISTMAS WORKSHOP</span>
+                        <h2>The Christmas Tree</h2>
                     </div>
                 </div>
-
-                <div class="header-actions">
-                    <button id="resetBtn" class="secondary-button">
-                        Reset
-                    </button>
-
-                    <button id="saveBtn" class="primary-button">
-                        Save Tree
-                    </button>
+                <div class="tree-scene">
+                    <div class="snowflake snowflake-one">❄</div>
+                    <div class="snowflake snowflake-two">✦</div>
+                    <div class="snowflake snowflake-three">❄</div>
+                    <div class="tree-drop-zone" id="treeDropZone">
+                        <img src="assets/images/tree.png" class="tree-image" alt="Christmas tree">
+                        <div class="tree-decorations" id="treeDecorations"></div>
+                    </div>
                 </div>
-            </header>
-
-            <main class="workspace">
-                <aside class="inventory panel">
-                    <div class="section-heading">
-                        <span class="eyebrow">YOUR COLLECTION</span>
-                        <h1>Ornaments</h1>
-                        <p>Drag your favourite decorations onto the tree!</p>
+                <div class="preview-footer">
+                    <span>✧ Make something magical.</span>
+                    <span><strong id="decorationCount">0</strong> decorations placed</span>
+                </div>
+            </section>
+            <aside class="details panel">
+                <span class="eyebrow">WORKSHOP GUIDE</span>
+                <h2>Make it yours.</h2>
+                <p class="description">Every tree tells a different Christmas story. Make yours special.</p>
+                <div class="detail-divider"></div>
+                <h3>How to decorate</h3>
+                <div class="guide-step">
+                    <span>01</span>
+                    <p>Choose an ornament from your collection.</p>
+                </div>
+                <div class="guide-step">
+                    <span>02</span>
+                    <p>Drag it onto your Christmas tree.</p>
+                </div>
+                <div class="guide-step">
+                    <span>03</span>
+                    <p>Save your design when you're happy!</p>
+                </div>
+                <div class="detail-divider"></div>
+                <div class="little-message">
+                    <div>
+                        <p>Your perfect tree is just a few ornaments away.</p>
                     </div>
-
-                    <div class="inventory-grid">
-                        <div class="ornament-card" draggable="true" data-type="red">
-                            <div class="bauble red"></div>
-                            <span>Ruby</span>
-                        </div>
-
-                        <div class="ornament-card" draggable="true" data-type="blue">
-                            <div class="bauble red"></div>
-                            <span>Frost</span>
-                        </div>
-
-                        <div class="ornament-card" draggable="true" data-type="gold">
-                            <div class="bauble red"></div>
-                            <span>Golden</span>
-                        </div>
-
-                        <div class="ornament-card" draggable="true" data-type="green">
-                            <div class="bauble red"></div>
-                            <span>Evergreen</span>
-                        </div>
-                    </div>
-
-                    <div class="inventory-note">
-                        <span>✦</span>
-                        <p>More decorations will be unlocked as you play Santa's adventure.</p>
-                    </div>
-                </aside>
-
-                <section class="preview panel">
-                    <div class="preview-heading">
-                        <div>
-                            <span class="eyebrow">YOUR MASTERPIECE</span>
-                            <h2>The Christmas Tree</h2>
-                        </div>
-                    </div>
-                    
-                    <div class="tree-scene">
-                        <div class="snowflake snowflake-one">❄</div>
-                        <div class="snowflake snowflake-two">✦</div>
-                        <div class="snowflake snowflake-three">❄</div>
-
-                        <div class="tree-drop-zone" id="treeDropZone">
-                            <div class="tree-star">★</div>
-                            <div class="tree-trunk"></div>
-                            <div class="tree-shape"></div>
-                            <div class="tree-decorations" id="treeDecorations"></div>
-                        </div>
-                        <div class="snow-ground"></div>
-                    </div>
-
-                    <div class="preview-footer">
-                        <span>✧ Make something magical :]</span>
-
-                        <span>
-                            <strong id="decorationCount">0</strong>
-                            decorations placed
-                        </span>
-                    </div>
-                </section>
-
-                <aside class="details panel">
-                    <span class="eyebrow">WORKSHOP GUIDE</span>
-                    <h2>Make it yours!</h2>
-
-                    <p class="description">
-                        Every tree tells a different Christmas story.
-                        Make yours special.
-                    </p>
-
-                    <div class="detail-divider"></div>
-
-                    <h3>How to decorate</h3>
-
-                    <div class="guide-step">
-                        <span>01</span>
-                        <p>Choose an ornament from our collection.</p>
-                    </div>
-
-                    <div class="guide-step">
-                        <span>02</span>
-                        <p>Drag it onto your Christmas tree.</p>
-                    </div>
-
-                    <div class="guide-step">
-                        <span>03</span>
-                        <p>Save your design when you're happy!</p>
-                    </div>
-
-                    <div class="little-message">
-                        <div>
-                            <h3>Christmas magic</h3>
-                            <p>Your perfect tree is just a few ornaments away.</p>
-                        </div>
-                    </div>
-                </aside>
-            </main>
-        </div>
-
-        <div class="toast" id="toast"></div>
-        <script src="script.js"></script>
-    </body>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
 </html>

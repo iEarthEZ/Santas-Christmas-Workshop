@@ -1,16 +1,12 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 using System.Runtime.InteropServices;
 
 public class WebsiteBridge : MonoBehaviour
 {
-    [Header("Website Settings")]
-    public string websiteBaseUrl =
-        "https://iearthez.github.io//";
+    public string websiteBaseUrl;
 
 #if UNITY_WEBGL && !UNITY_EDITOR
 
-    [DllImport("__Internal")]
     private static extern void OpenWebsiteInNewTab(string url);
 
 #endif
