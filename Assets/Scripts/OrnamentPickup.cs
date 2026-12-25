@@ -12,15 +12,9 @@ public class OrnamentPickup : MonoBehaviour
 {
     public OrnamentType ornamentType;
 
-    void OnTriggerEnter2D(Collider2D col)
+    void OnCollisionEnter2D(Collision2D col)
     {
-        // checking for ornament manager
-        if (OrnamentManager.Instance == null)
-        {
-            return;
-        }
-
-        if (col.CompareTag("Player"))
+        if (col.gameObject.CompareTag("Player"))
         {
             OrnamentManager.Instance.CollectOrnament(ornamentType);
 
