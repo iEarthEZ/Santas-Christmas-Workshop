@@ -3,12 +3,11 @@ using System.Runtime.InteropServices;
 
 public class WebsiteBridge : MonoBehaviour
 {
-    public string websiteBaseUrl;
+    public string websiteBaseUrl = "https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/";
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-
-    private static extern void OpenWebsiteInNewTab(string url);
-
+    [DllImport("__Internal")]
+    private static extern void ShowDecoratorLink(string url);
 #endif
 
     public void OpenDecorator()
@@ -30,16 +29,10 @@ public class WebsiteBridge : MonoBehaviour
             "&gold=" + gold +
             "&green=" + green;
 
-        Debug.Log("Opening Christmas Decorator: " + url);
-
 #if UNITY_WEBGL && !UNITY_EDITOR
-
-        OpenWebsiteInNewTab(url);
-
+        ShowDecoratorLink(url);
 #else
-
         Application.OpenURL(url);
-
 #endif
     }
 }
