@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4717937592548607546}
   - component: {fileID: 4717937592548607549}
   - component: {fileID: 4717937592548607547}
+  - component: {fileID: -2121867212857822641}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 4717937592548607550}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 6, y: -0.55, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
+  m_LocalScale: {x: 0.8, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -74,7 +75,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 4813a5ba658667a44b3e95b611a3f2dd, type: 3}
-  m_Color: {r: 0.54509807, g: 0.39607844, b: 0.7176471, a: 1}
+  m_Color: {r: 1, g: 0.5641353, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -150,3 +151,21 @@ MonoBehaviour:
   - {fileID: 1558573033470781483, guid: 6e2315dbac6fb2d42b38b0242577c72f, type: 3}
   - {fileID: 2571692816932863891, guid: 06e8ee4e19013214bbeb75b79e0be540, type: 3}
   dropChance: 0.15
+--- !u!114 &-2121867212857822641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4717937592548607550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d59d8b46d20e45c48a0c968fd958d38e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 2
+  detectionRange: 10
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  edgeCheckDistance: 0.3
