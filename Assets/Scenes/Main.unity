@@ -577,7 +577,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34bc21e18d2f1d349a93b7557183da50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  websiteBaseUrl: https://iearthez.github.io/Santa-Workshop-Website/
+  websiteBaseUrl: https://iearthez.github.io/Santa-s-Christmas-Workshop-Website/
 --- !u!1 &774269219
 GameObject:
   m_ObjectHideFlags: 0
@@ -876,14 +876,14 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.28, y: 1.28}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.28, y: 0.5}
   m_EdgeRadius: 0
 --- !u!212 &961626366
 SpriteRenderer:
@@ -924,8 +924,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4813a5ba658667a44b3e95b611a3f2dd, type: 3}
-  m_Color: {r: 0.9137255, g: 0.9607843, b: 0.98039216, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 965135a96c9febf42b471c316b031171, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -944,7 +944,7 @@ Transform:
   m_GameObject: {fileID: 961626363}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 6, y: 0, z: 0}
-  m_LocalScale: {x: 4, y: 0.5, z: 1}
+  m_LocalScale: {x: 3, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 1490947903}
   m_RootOrder: 1
@@ -1138,14 +1138,14 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.28, y: 1.28}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.28, y: 0.5}
   m_EdgeRadius: 0
 --- !u!212 &1444830758
 SpriteRenderer:
@@ -1186,8 +1186,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4813a5ba658667a44b3e95b611a3f2dd, type: 3}
-  m_Color: {r: 0.9137255, g: 0.9607843, b: 0.98039216, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 965135a96c9febf42b471c316b031171, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1206,7 +1206,7 @@ Transform:
   m_GameObject: {fileID: 1444830755}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 20, y: 0, z: 0}
-  m_LocalScale: {x: 4, y: 0.5, z: 1}
+  m_LocalScale: {x: 3, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 1490947903}
   m_RootOrder: 3
@@ -1489,14 +1489,14 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.28, y: 1.28}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.28, y: 0.5}
   m_EdgeRadius: 0
 --- !u!212 &1765389902
 SpriteRenderer:
@@ -1537,8 +1537,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4813a5ba658667a44b3e95b611a3f2dd, type: 3}
-  m_Color: {r: 0.9137255, g: 0.9607843, b: 0.98039216, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 965135a96c9febf42b471c316b031171, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1557,7 +1557,7 @@ Transform:
   m_GameObject: {fileID: 1765389899}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 13, y: 0.5, z: 0}
-  m_LocalScale: {x: 4, y: 0.5, z: 1}
+  m_LocalScale: {x: 3, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 1490947903}
   m_RootOrder: 2
@@ -1850,8 +1850,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1950830776}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10, y: -3, z: 0}
-  m_LocalScale: {x: 40, y: 1, z: 1}
+  m_LocalPosition: {x: 10, y: -15.126, z: 0}
+  m_LocalScale: {x: 40, y: 25.252903, z: 1}
   m_Children: []
   m_Father: {fileID: 1490947903}
   m_RootOrder: 0

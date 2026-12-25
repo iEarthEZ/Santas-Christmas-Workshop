@@ -75,7 +75,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 4813a5ba658667a44b3e95b611a3f2dd, type: 3}
-  m_Color: {r: 1, g: 0.5641353, b: 0, a: 1}
+  m_Color: {r: 0.35169458, g: 0, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -150,7 +150,7 @@ MonoBehaviour:
   - {fileID: 345826423245692714, guid: 0fd03c1955f8e81439a60041f4a71f3d, type: 3}
   - {fileID: 3644970797970940624, guid: 6e2315dbac6fb2d42b38b0242577c72f, type: 3}
   - {fileID: 7479643077792672093, guid: 06e8ee4e19013214bbeb75b79e0be540, type: 3}
-  dropChance: 100
+  dropChance: 0.2
 --- !u!114 &-2121867212857822641
 MonoBehaviour:
   m_ObjectHideFlags: 0
